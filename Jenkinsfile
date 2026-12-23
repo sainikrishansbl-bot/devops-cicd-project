@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -10,9 +11,16 @@ pipeline {
 
         stage('Build with Maven') {
             steps {
-                sh 'mvn -version'
                 sh 'mvn clean package'
+            }
+        }
+
+        stage('Docker Build Image') {
+            steps {
+                sh 'docker build -t devops-demo:${BUILD_NUMBER} .'
+                sh 'docker images'
             }
         }
     }
 }
+
